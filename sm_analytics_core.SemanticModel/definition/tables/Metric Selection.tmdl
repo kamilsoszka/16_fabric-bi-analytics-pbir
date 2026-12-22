@@ -1,0 +1,55 @@
+table 'Metric Selection'
+	lineageTag: 80d8cb6e-645d-4504-ae55-1353728a4236
+
+	calculationGroup
+		precedence: 10
+
+		calculationItem Sales = [Sales]
+
+			formatStringDefinition =
+					IF (
+					    SEARCH ( "%", SELECTEDMEASUREFORMATSTRING (), 1, 0 ) > 0,
+					    SELECTEDMEASUREFORMATSTRING (),
+					    SELECTEDMEASUREFORMATSTRING ()
+					)
+
+		calculationItem Costs = [Costs]
+
+			formatStringDefinition =
+					IF (
+					    SEARCH ( "%", SELECTEDMEASUREFORMATSTRING (), 1, 0 ) > 0,
+					    SELECTEDMEASUREFORMATSTRING (),
+					    "#,0.00"
+					)
+
+		calculationItem Quantity = [Total Quantity]
+
+			formatStringDefinition =
+					IF (
+					    SEARCH ( "%", SELECTEDMEASUREFORMATSTRING (), 1, 0 ) > 0,
+					    SELECTEDMEASUREFORMATSTRING (),
+					    "#,0"
+					)
+
+		calculationItem Margin = [Margin]
+
+			formatStringDefinition =
+					IF (
+					    SEARCH ( "%", SELECTEDMEASUREFORMATSTRING (), 1, 0 ) > 0,
+					    SELECTEDMEASUREFORMATSTRING (),
+					    SELECTEDMEASUREFORMATSTRING ()
+					)
+
+	column Metric
+		dataType: string
+		lineageTag: 1a2ac87a-c553-473f-a151-c09937856f0f
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+	column Ordinal
+		dataType: int64
+		isHidden
+		lineageTag: eba61ffe-ffed-4978-9455-4d22f3c681d8
+		summarizeBy: none
+		sourceColumn: Ordinal
+

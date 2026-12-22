@@ -1,0 +1,174 @@
+table vpromotions
+	lineageTag: 82a8476c-15c1-4bb9-9e1b-b7455fd6c388
+
+	column promo_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f8f302ca-828a-4cb3-ab50-7f2790b34913
+		summarizeBy: none
+		sourceColumn: promo_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column promo_name
+		dataType: string
+		lineageTag: cdaf4d76-8b6a-4439-bb09-c4a53fb8086a
+		summarizeBy: none
+		sourceColumn: promo_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column discount_pct
+		dataType: double
+		lineageTag: 13e886c2-5671-45f3-83cb-a99f98fea6f5
+		summarizeBy: none
+		sourceColumn: discount_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column discount_fixed
+		dataType: double
+		lineageTag: 4adc1615-7402-4a26-b3a2-49d3ed0d8ea9
+		summarizeBy: none
+		sourceColumn: discount_fixed
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column promo_type
+		dataType: string
+		lineageTag: 48122088-35f2-49ff-9250-8482db36845f
+		summarizeBy: none
+		sourceColumn: promo_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_active
+		dataType: int64
+		formatString: 0
+		lineageTag: ecc8452e-1d97-4993-9cbe-f904407de703
+		summarizeBy: none
+		sourceColumn: is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	column min_spend
+		dataType: int64
+		formatString: 0
+		lineageTag: c9f8fdbf-1670-4182-86b6-6609d15688eb
+		summarizeBy: none
+		sourceColumn: min_spend
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel
+		dataType: string
+		lineageTag: 18f2501b-3e34-41b2-a4f1-20d30fc55d89
+		summarizeBy: none
+		sourceColumn: channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column budget
+		dataType: double
+		lineageTag: b4f3448a-01df-4b53-a365-9e74336898d0
+		summarizeBy: none
+		sourceColumn: budget
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column start_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e6396ab8-e752-4dda-ae75-497e70b5cd53
+		summarizeBy: none
+		sourceColumn: start_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column end_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1a79c7a8-013a-4b01-810a-6c27377ce5d4
+		summarizeBy: none
+		sourceColumn: end_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column target_audience
+		dataType: string
+		lineageTag: 6bbd8556-4db8-4cec-b55f-48cb065963bd
+		summarizeBy: none
+		sourceColumn: target_audience
+
+		annotation SummarizationSetBy = Automatic
+
+	column max_discount_cap
+		dataType: double
+		lineageTag: b7893aed-fc57-423d-8929-ca6ab3cb222c
+		summarizeBy: none
+		sourceColumn: max_discount_cap
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_stackable
+		dataType: int64
+		formatString: 0
+		lineageTag: 13bffecd-5ee3-491d-99ac-4ff71339f228
+		summarizeBy: none
+		sourceColumn: is_stackable
+
+		annotation SummarizationSetBy = Automatic
+
+	column redemption_rate
+		dataType: double
+		lineageTag: ae67779d-a733-460f-98e9-a7a76ba383f5
+		summarizeBy: none
+		sourceColumn: redemption_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column code_required
+		dataType: int64
+		formatString: 0
+		lineageTag: c2f8cabf-922a-4d63-80fb-d492a6023ed2
+		summarizeBy: none
+		sourceColumn: code_required
+
+		annotation SummarizationSetBy = Automatic
+
+	column promo_uplift_factor
+		dataType: double
+		lineageTag: b6435769-f5f5-4a17-96b3-e66526aebfd3
+		summarizeBy: none
+		sourceColumn: promo_uplift_factor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition vpromotions = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database("DESKTOP-PONL6H6\MSSQLSERVER01", "retailanalytics"),
+				  #"Navigation 1" = Source{[Schema = "dbo", Item = "vpromotions"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+

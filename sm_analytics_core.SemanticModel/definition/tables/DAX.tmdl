@@ -1,0 +1,416 @@
+table DAX
+	lineageTag: 7533fb1b-1ccc-4f61-9e46-f03ccd200d3e
+
+	/// Total net sales amount; handles blank values gracefully.
+	measure Sales =
+			CALCULATE (
+			    SUM ( vsales[gross_value] ) - SUM ( vsales[discount_amount] ),
+			    vsales[is_return] = 0
+			)
+		formatString: #,0.00
+		displayFolder: 01. Base Metrics
+		lineageTag: a2e5e827-eef6-4765-846e-80356546f367
+
+	/// Sum of all units sold.
+	measure 'Total Quantity' = SUM ( 'vsales'[qty] )
+		formatString: #,0
+		displayFolder: 01. Base Metrics
+		lineageTag: be50510a-966a-4bd3-9a4b-1fa94055b57e
+
+	/// Unique count of purchase receipts.
+	measure 'Transaction Count' = DISTINCTCOUNT ( 'vsales'[sales_id] )
+		formatString: #,0
+		displayFolder: 01. Base Metrics
+		lineageTag: ca434bc0-2035-4ee4-93ac-40c770ac1d64
+
+	/// Total COGS calculated at row level.
+	measure Costs =
+			CALCULATE (
+			    SUMX ( vsales, vsales[qty] * RELATED ( vproducts[unit_cost] ) ),
+			    vsales[is_return] = 0
+			)
+		formatString: #,0.00
+		displayFolder: 02. Profitability
+		lineageTag: bce1fb8a-fe29-45a4-bc00-83026fa52f5a
+
+	/// Absolute gross profit.
+	measure Margin = [Sales] - [Costs]
+		formatString: #,0.00
+		displayFolder: 02. Profitability
+		lineageTag: 1a213b86-8771-4dc5-837e-4e06bf93ec9e
+
+	/// Gross margin percentage; divide-by-zero protected.
+	measure Margin_Pct = DIVIDE ( [Margin], [Sales], 0 )
+		formatString: 0.0%
+		displayFolder: 02. Profitability
+		lineageTag: 0d85b45b-cc4e-4fd4-be82-21749ad111d6
+
+	/// Year-to-date cumulative net sales.
+	measure 'Net Sales YTD' = CALCULATE ( [Sales], DATESYTD ( 'vdates'[full_date] ) )
+		formatString: #,0.00
+		displayFolder: 03. Time Intelligence
+		lineageTag: 6115d12c-46f2-4ddb-a813-ea8609b34a42
+
+	/// Net sales from the same period last year.
+	measure 'Net Sales LY' = CALCULATE ( [Sales], SAMEPERIODLASTYEAR ( 'vdates'[full_date] ) )
+		formatString: #,0.00
+		displayFolder: 03. Time Intelligence
+		lineageTag: aa10245d-6503-4c08-bfb8-66b581ae8fd5
+
+	/// Year-over-year growth rate.
+	measure 'YoY Sales Growth' =
+			VAR _Current = [Sales]
+			VAR _Previous = [Net Sales LY]
+			RETURN
+			    DIVIDE ( _Current - _Previous, _Previous, BLANK () )
+		formatString: 0.0%
+		displayFolder: 03. Time Intelligence
+		lineageTag: 861b2f76-933b-42a5-982b-3badafd0a2b3
+
+	/// Trailing 12-month rolling net sales.
+	measure 'Sales Rolling 12M' =
+			VAR _LastVisibleDate =
+			    MAX ( 'vdates'[full_date] )
+			VAR _Period =
+			    DATESINPERIOD ( 'vdates'[full_date], _LastVisibleDate, -12, MONTH )
+			VAR _Result =
+			    CALCULATE ( [Sales], KEEPFILTERS ( _Period ) )
+			RETURN
+			    _Result
+		formatString: #,0.00
+		displayFolder: 04. Rolling Metrics
+		lineageTag: 2643bcdc-478b-4557-a99d-89f1f0c0a245
+
+	/// Distinct buyers with revenue > 0.
+	measure 'Active Customers Count' =
+			CALCULATE (
+			    DISTINCTCOUNT ( 'vsales'[customer_id] ),
+			    KEEPFILTERS ( 'vsales'[net_amount] > 0 )
+			)
+		formatString: #,0
+		displayFolder: 05. Advanced KPIs
+		lineageTag: d9a36420-74b3-44d8-9fd7-7907d1dce950
+
+	/// Sales performance per square meter.
+	measure 'Sales per Store m2' =
+			VAR _Sales = [Sales]
+			VAR _Area =
+			    SUM ( 'vstores'[size_m2] )
+			RETURN
+			    DIVIDE ( _Sales, _Area, BLANK () )
+		formatString: #,0.00
+		displayFolder: 05. Advanced KPIs
+		lineageTag: d6fa274c-261a-49a9-8ef3-348087812e3f
+
+	/// Dynamic descending rank of customers.
+	measure 'Customer Sales Rank' =
+			IF (
+			    ISINSCOPE ( 'vcustomers'[customer_id] ),
+			    RANKX ( ALLSELECTED ( 'vcustomers' ), [Sales],, DESC )
+			)
+		formatString: #,0.00
+		displayFolder: 06. Pareto Analysis
+		lineageTag: 751604a1-a73b-4614-bac5-54260e88a30d
+
+	/// Running cumulative percentage for ABC classification.
+	measure 'Cumulative Sales %' =
+			VAR _TotalSales =
+			    CALCULATE ( [Sales], ALLSELECTED ( 'vcustomers' ) )
+			VAR _Rank = [Customer Sales Rank]
+			VAR _CumulativeSales =
+			    CALCULATE (
+			        [Sales],
+			        FILTER (
+			            ALLSELECTED ( 'vcustomers' ),
+			            RANKX ( ALLSELECTED ( 'vcustomers' ), [Sales],, DESC ) <= _Rank
+			        )
+			    )
+			RETURN
+			    DIVIDE ( _CumulativeSales, _TotalSales, BLANK () )
+		formatString: 0.0%
+		displayFolder: 06. Pareto Analysis
+		lineageTag: 606420e0-67d2-4388-a385-0fd479ebabb2
+
+	measure 'Margin_Pct PP' =
+			VAR _CurrentScope =
+			    SWITCH (
+			        TRUE (),
+			        ISINSCOPE ( 'vdates'[full_date] ), "DAY",
+			        ISINSCOPE ( 'vdates'[month_name] ), "MONTH",
+			        ISINSCOPE ( 'vdates'[quarter_name] ), "QUARTER",
+			        "YEAR"
+			    )
+			RETURN
+			    SWITCH (
+			        _CurrentScope,
+			        "DAY", CALCULATE ( [Margin_Pct], DATEADD ( 'vdates'[full_date], -1, DAY ) ),
+			        "MONTH", CALCULATE ( [Margin_Pct], DATEADD ( 'vdates'[full_date], -1, MONTH ) ),
+			        "QUARTER", CALCULATE ( [Margin_Pct], DATEADD ( 'vdates'[full_date], -1, QUARTER ) ),
+			        "YEAR", CALCULATE ( [Margin_Pct], DATEADD ( 'vdates'[full_date], -1, YEAR ) )
+			    )
+		formatString: 0.0%
+		isHidden
+		displayFolder: 03. Time Intelligence
+		lineageTag: ae426e95-b5be-4a53-811d-44249a40df67
+
+	measure 'Margin_Pct SPLY' = CALCULATE ( [Margin_Pct], SAMEPERIODLASTYEAR ( 'vdates'[full_date] ) )
+		formatString: 0.0%
+		isHidden
+		displayFolder: 03. Time Intelligence
+		lineageTag: d234ebd0-772d-4adc-954f-4d1c2487b470
+
+	/// Current Margin_Pct used as the base value of the Previous Period KPI.
+	measure '01 KPI Margin_Pct PP' = ```
+			
+			[Margin_Pct]
+			
+			```
+		formatString: 0.00%
+		displayFolder: 📊 KPIs (Previous Period)
+		lineageTag: 956665ea-003a-44ca-a365-68c21b603960
+
+		/// Margin_Pct KPI compared with the immediately preceding period.
+		kpi
+			targetDescription: Margin_Pct for the immediately preceding period.
+			targetExpression = [02 Goal Margin_Pct PP]
+			targetFormatString: 0.00%
+			statusGraphic: Three Circles Colored
+			statusDescription: Status compares current Margin_Pct with Previous Period Margin_Pct using a tolerance of 0.1 percentage point.
+			statusExpression = ```
+				
+				VAR _Actual =
+				    [01 KPI Margin_Pct PP]
+				
+				VAR _Goal =
+				    [02 Goal Margin_Pct PP]
+				
+				VAR _Difference =
+				    _Actual - _Goal
+				
+				RETURN
+				    SWITCH(
+				        TRUE(),
+				        ISBLANK(_Actual) || ISBLANK(_Goal), BLANK(),
+				        _Difference > 0.001, 1,
+				        _Difference < -0.001, -1,
+				        0
+				    )
+				
+				```
+			trendGraphic: Standard Arrow
+			trendDescription: Trend indicates whether current Margin_Pct is above, equal to or below Previous Period Margin_Pct.
+			trendExpression = ```
+				
+				VAR _Actual =
+				    [01 KPI Margin_Pct PP]
+				
+				VAR _Goal =
+				    [02 Goal Margin_Pct PP]
+				
+				VAR _Difference =
+				    _Actual - _Goal
+				
+				RETURN
+				    SWITCH(
+				        TRUE(),
+				        ISBLANK(_Actual) || ISBLANK(_Goal), BLANK(),
+				        _Difference > 0, 1,
+				        _Difference < 0, -1,
+				        0
+				    )
+				
+				```
+
+	/// Margin_Pct for the immediately preceding day, month, quarter or year.
+	measure '02 Goal Margin_Pct PP' = ```
+			
+			VAR _CurrentScope =
+			    SWITCH(
+			        TRUE(),
+			        ISINSCOPE('vdates'[full_date]),    "DAY",
+			        ISINSCOPE('vdates'[month_name]),   "MONTH",
+			        ISINSCOPE('vdates'[quarter_name]), "QUARTER",
+			        "YEAR"
+			    )
+			RETURN
+			    SWITCH(
+			        _CurrentScope,
+			        "DAY",
+			            CALCULATE(
+			                [Margin_Pct],
+			                DATEADD(
+			                    'vdates'[full_date],
+			                    -1,
+			                    DAY
+			                )
+			            ),
+			        "MONTH",
+			            CALCULATE(
+			                [Margin_Pct],
+			                DATEADD(
+			                    'vdates'[full_date],
+			                    -1,
+			                    MONTH
+			                )
+			            ),
+			        "QUARTER",
+			            CALCULATE(
+			                [Margin_Pct],
+			                DATEADD(
+			                    'vdates'[full_date],
+			                    -1,
+			                    QUARTER
+			                )
+			            ),
+			        "YEAR",
+			            CALCULATE(
+			                [Margin_Pct],
+			                DATEADD(
+			                    'vdates'[full_date],
+			                    -1,
+			                    YEAR
+			                )
+			            )
+			    )
+			
+			```
+		formatString: 0.00%
+		displayFolder: 📊 KPIs (Previous Period)
+		lineageTag: 1a123a82-c558-4834-8fbb-3b7caec3a602
+
+	/// Difference in percentage points between current Margin_Pct and Previous Period Margin_Pct.
+	measure '03 Gap PP' = ```
+			
+			[01 KPI Margin_Pct PP]
+			    - [02 Goal Margin_Pct PP]
+			
+			```
+		formatString: 0.00%
+		displayFolder: 📊 KPIs (Previous Period)
+		lineageTag: 7c529c4b-ac31-4667-81f7-bc70de7bb00b
+
+	/// Relative difference between current Margin_Pct and Previous Period Margin_Pct.
+	measure '04 Gap % PP' = ```
+			
+			DIVIDE(
+			    [01 KPI Margin_Pct PP]
+			        - [02 Goal Margin_Pct PP],
+			    [02 Goal Margin_Pct PP]
+			)
+			
+			```
+		formatString: 0.00%
+		displayFolder: 📊 KPIs (Previous Period)
+		lineageTag: fd72a48c-5c37-4949-b1f0-0b13c4beb5cb
+
+	/// Current Margin_Pct used as the base value of the Year-over-Year KPI.
+	measure '01 KPI Margin_Pct SPLY' = ```
+			
+			[Margin_Pct]
+			
+			```
+		formatString: 0.00%
+		displayFolder: 📊 KPIs (Year-over-Year)
+		lineageTag: 568cee20-18d9-45ba-93d6-b1ffeaf35fc7
+
+		/// Margin_Pct KPI compared with the same period in the previous year.
+		kpi
+			targetDescription: Margin_Pct for the same period in the previous year.
+			targetExpression = [02 Goal Margin_Pct SPLY]
+			targetFormatString: 0.00%
+			statusGraphic: Three Circles Colored
+			statusDescription: Status compares current Margin_Pct with Same Period Last Year using a tolerance of 0.1 percentage point.
+			statusExpression = ```
+				
+				VAR _Actual =
+				    [01 KPI Margin_Pct SPLY]
+				
+				VAR _Goal =
+				    [02 Goal Margin_Pct SPLY]
+				
+				VAR _Difference =
+				    _Actual - _Goal
+				
+				RETURN
+				    SWITCH(
+				        TRUE(),
+				        ISBLANK(_Actual) || ISBLANK(_Goal), BLANK(),
+				        _Difference > 0.001, 1,
+				        _Difference < -0.001, -1,
+				        0
+				    )
+				
+				```
+			trendGraphic: Standard Arrow
+			trendDescription: Trend indicates whether current Margin_Pct is above, equal to or below Same Period Last Year.
+			trendExpression = ```
+				
+				VAR _Actual =
+				    [01 KPI Margin_Pct SPLY]
+				
+				VAR _Goal =
+				    [02 Goal Margin_Pct SPLY]
+				
+				VAR _Difference =
+				    _Actual - _Goal
+				
+				RETURN
+				    SWITCH(
+				        TRUE(),
+				        ISBLANK(_Actual) || ISBLANK(_Goal), BLANK(),
+				        _Difference > 0, 1,
+				        _Difference < 0, -1,
+				        0
+				    )
+				
+				```
+
+	/// Margin_Pct for the same period in the previous year.
+	measure '02 Goal Margin_Pct SPLY' = ```
+			
+			CALCULATE(
+			    [Margin_Pct],
+			    SAMEPERIODLASTYEAR(
+			        'vdates'[full_date]
+			    )
+			)
+			
+			```
+		formatString: 0.00%
+		displayFolder: 📊 KPIs (Year-over-Year)
+		lineageTag: 50443c6b-9007-4969-8176-959bcdcb36ff
+
+	/// Difference in percentage points between current Margin_Pct and Same Period Last Year Margin_Pct.
+	measure '03 Gap SPLY' = ```
+			
+			[01 KPI Margin_Pct SPLY]
+			    - [02 Goal Margin_Pct SPLY]
+			
+			```
+		formatString: 0.00%
+		displayFolder: 📊 KPIs (Year-over-Year)
+		lineageTag: 5f56a504-e25a-4fcc-b937-02f4ef51883a
+
+	/// Relative difference between current Margin_Pct and Same Period Last Year Margin_Pct.
+	measure '04 Gap % SPLY' = ```
+			
+			DIVIDE(
+			    [01 KPI Margin_Pct SPLY]
+			        - [02 Goal Margin_Pct SPLY],
+			    [02 Goal Margin_Pct SPLY]
+			)
+			
+			```
+		formatString: 0.00%
+		displayFolder: 📊 KPIs (Year-over-Year)
+		lineageTag: 4113605d-ace5-4e7f-98c4-b2510510f9cf
+
+	column Value
+		lineageTag: 655edc3f-2b27-4699-b4d6-04239f73b10c
+		isNameInferred
+		sourceColumn: [Value]
+
+	partition DAX = calculated
+		mode: import
+		source = ROW("Value", 1)
+

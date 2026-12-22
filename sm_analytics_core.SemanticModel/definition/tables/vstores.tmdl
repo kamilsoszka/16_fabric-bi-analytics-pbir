@@ -1,0 +1,168 @@
+table vstores
+	lineageTag: be4abef5-1d61-467f-9d45-009b367179c3
+
+	column store_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 09e4384f-bb0d-49ed-a86d-352815197507
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_name
+		dataType: string
+		lineageTag: d546a97c-a4c8-47b7-8699-916b759a6c8c
+		summarizeBy: none
+		sourceColumn: store_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: 429df429-74cf-4104-9bca-d3246fba1a95
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_type
+		dataType: string
+		lineageTag: 1b481223-d1ee-4d41-9cf3-e5c4ea807875
+		summarizeBy: none
+		sourceColumn: store_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column staff_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 772797cb-4e22-40f0-bfc6-bc8970c54481
+		summarizeBy: none
+		sourceColumn: staff_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column size_m2
+		dataType: int64
+		formatString: 0
+		lineageTag: 04acc6c9-24b6-43f2-8aa1-80699d90a2ba
+		summarizeBy: none
+		sourceColumn: size_m2
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_cafe
+		dataType: int64
+		formatString: 0
+		lineageTag: 815f4426-0bbc-4e3e-b404-2b296cb03862
+		summarizeBy: none
+		sourceColumn: has_cafe
+
+		annotation SummarizationSetBy = Automatic
+
+	column opening_year
+		dataType: int64
+		formatString: 0
+		lineageTag: be47ba5c-40a1-4c51-b48e-b0530c394f72
+		summarizeBy: none
+		sourceColumn: opening_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 02c3b80c-7207-4918-b881-ceee7ec02828
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column renovation_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 64ced393-f9bc-4496-8962-b09948242283
+		summarizeBy: none
+		sourceColumn: renovation_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column parking_spots
+		dataType: int64
+		formatString: 0
+		lineageTag: bbabf91a-867e-4f02-8467-42513f7c2677
+		summarizeBy: none
+		sourceColumn: parking_spots
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_rating
+		dataType: double
+		lineageTag: c511ad3d-5a91-4789-9a18-9f69d5e0254e
+		summarizeBy: none
+		sourceColumn: store_rating
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column has_delivery_service
+		dataType: int64
+		formatString: 0
+		lineageTag: 4900c573-6b31-44d3-b49c-29738c5f92df
+		summarizeBy: none
+		sourceColumn: has_delivery_service
+
+		annotation SummarizationSetBy = Automatic
+
+	column floor_number
+		dataType: int64
+		formatString: 0
+		lineageTag: f1be97fa-01ca-470a-9d33-54b6fea58ad9
+		summarizeBy: none
+		sourceColumn: floor_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column distance_to_city_center_km
+		dataType: double
+		lineageTag: efaf5453-361e-4a6b-a6bb-70a4e041e699
+		summarizeBy: none
+		sourceColumn: distance_to_city_center_km
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column annual_rent_cost
+		dataType: double
+		lineageTag: adcec213-3cdc-4193-9c22-3b66fcda0526
+		summarizeBy: none
+		sourceColumn: annual_rent_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column store_size_multiplier
+		dataType: double
+		lineageTag: f8b63d13-a12b-4dd9-bb42-95830bee849b
+		summarizeBy: none
+		sourceColumn: store_size_multiplier
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition vstores = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database("DESKTOP-PONL6H6\MSSQLSERVER01", "retailanalytics"),
+				  #"Navigation 1" = Source{[Schema = "dbo", Item = "vstores"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+

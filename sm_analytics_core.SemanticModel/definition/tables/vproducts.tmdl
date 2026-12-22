@@ -1,0 +1,233 @@
+table vproducts
+	lineageTag: 57df3d4f-671e-43f0-bc0c-5e26fc613948
+
+	column product_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 117de387-d5ed-4f14-b16f-34b4cc7e0c7b
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name
+		dataType: string
+		lineageTag: a0337495-eb2a-4315-932d-453c9be1f99e
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: a367a026-d2fb-420b-afc1-967a6e9cfe10
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column brand
+		dataType: string
+		lineageTag: b2c14eeb-5c44-46fb-b0c3-895840408430
+		summarizeBy: none
+		sourceColumn: brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_cost
+		dataType: double
+		lineageTag: 58af58df-f50b-430f-a7d8-fb30a7f8d3dd
+		summarizeBy: none
+		sourceColumn: unit_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unit_price
+		dataType: double
+		lineageTag: eaff3612-d10b-483c-89d2-44a04eee637c
+		summarizeBy: none
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column margin_pct
+		dataType: double
+		lineageTag: f06a322a-bc9c-4e03-b365-9d8b0d1d756f
+		summarizeBy: none
+		sourceColumn: margin_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column weight_kg
+		dataType: double
+		lineageTag: 226d075d-3577-4a04-ad79-bc018f7c342a
+		summarizeBy: none
+		sourceColumn: weight_kg
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column color
+		dataType: string
+		lineageTag: beb5b75f-0837-41ae-84cc-4aca514bda8d
+		summarizeBy: none
+		sourceColumn: color
+
+		annotation SummarizationSetBy = Automatic
+
+	column material
+		dataType: string
+		lineageTag: 2879b4b1-f4b9-4333-b399-28aac80a0af9
+		summarizeBy: none
+		sourceColumn: material
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f03b164d-42a3-4d31-9b58-35c6537fdd50
+		summarizeBy: none
+		sourceColumn: supplier_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_active
+		dataType: int64
+		formatString: 0
+		lineageTag: c3ee1aa2-1b5f-4f1f-944b-b95d7e2315a7
+		summarizeBy: none
+		sourceColumn: is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	column min_stock
+		dataType: int64
+		formatString: 0
+		lineageTag: 26808575-7f3c-41a1-a184-e4e6cd8444cc
+		summarizeBy: none
+		sourceColumn: min_stock
+
+		annotation SummarizationSetBy = Automatic
+
+	column tax_rate
+		dataType: double
+		lineageTag: 939d9eb3-b438-4c2a-b8a7-afb4725cb996
+		summarizeBy: none
+		sourceColumn: tax_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column has_warranty
+		dataType: int64
+		formatString: 0
+		lineageTag: 731e6c80-e422-4df6-b1e2-9c2a7400bb94
+		summarizeBy: none
+		sourceColumn: has_warranty
+
+		annotation SummarizationSetBy = Automatic
+
+	column eco_friendly
+		dataType: int64
+		formatString: 0
+		lineageTag: ee2f4da2-f049-44dd-8ce9-06bdd3604807
+		summarizeBy: none
+		sourceColumn: eco_friendly
+
+		annotation SummarizationSetBy = Automatic
+
+	column seasonality_factor
+		dataType: double
+		lineageTag: 7fc53752-7967-4c2d-92f6-8f56c48af829
+		summarizeBy: none
+		sourceColumn: seasonality_factor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column warranty_months
+		dataType: int64
+		formatString: 0
+		lineageTag: e36a72b2-298f-4448-8211-f75bb4126312
+		summarizeBy: none
+		sourceColumn: warranty_months
+
+		annotation SummarizationSetBy = Automatic
+
+	column eco_score
+		dataType: int64
+		formatString: 0
+		lineageTag: d5dac7d2-5d83-4a37-a46e-822798b61cee
+		summarizeBy: none
+		sourceColumn: eco_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column release_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 5644960e-9837-475a-b122-57a5d780a876
+		summarizeBy: none
+		sourceColumn: release_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column sku_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 29538bf8-4cde-452e-9576-c2f1bae80ccc
+		summarizeBy: none
+		sourceColumn: sku_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_discontinued
+		dataType: int64
+		formatString: 0
+		lineageTag: b7827404-fc13-44c2-a881-0a63eac042d2
+		summarizeBy: none
+		sourceColumn: is_discontinued
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_rating
+		dataType: double
+		lineageTag: 07551cb8-1617-491c-b397-15f7a8f68929
+		summarizeBy: none
+		sourceColumn: product_rating
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column stock_status
+		dataType: string
+		lineageTag: b27816a8-1fb6-45ca-891f-da1431ac1051
+		summarizeBy: none
+		sourceColumn: stock_status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vproducts = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database("DESKTOP-PONL6H6\MSSQLSERVER01", "retailanalytics"),
+				  #"Navigation 1" = Source{[Schema = "dbo", Item = "vproducts"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+

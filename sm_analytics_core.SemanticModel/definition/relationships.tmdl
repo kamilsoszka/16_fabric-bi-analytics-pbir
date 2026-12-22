@@ -1,0 +1,20 @@
+relationship 635ef99c-a9f6-4bb2-89ad-7476956be896
+	fromColumn: vsales.date_key
+	toColumn: vdates.date_key
+
+relationship f0d5b318-7906-4d55-9a69-fb2ef120b206
+	fromColumn: vsales.product_id
+	toColumn: vproducts.product_id
+
+relationship 9b404a86-fb45-485a-baf7-61b4259765a0
+	fromColumn: vsales.customer_id
+	toColumn: vcustomers.customer_id
+
+relationship 9779a9b8-38e5-4650-8b20-bdccd89515ff
+	fromColumn: vsales.store_id
+	toColumn: vstores.store_id
+
+relationship eaf9e055-4514-4f56-8d25-85f311d1f886
+	fromColumn: vsales.promo_id
+	toColumn: vpromotions.promo_id
+

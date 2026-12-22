@@ -1,0 +1,116 @@
+table 'Period Comparisons'
+	lineageTag: ab8d22e9-a725-43e5-bbb8-4b593c5aaaac
+
+	calculationGroup
+
+		calculationItem 'Current Value' = SELECTEDMEASURE ()
+
+		calculationItem PP =
+				VAR _CurrentScope =
+				    SWITCH (
+				        TRUE (),
+				        ISINSCOPE ( 'vdates'[full_date] ), "DAY",
+				        ISINSCOPE ( 'vdates'[month_name] ), "MONTH",
+				        ISINSCOPE ( 'vdates'[quarter_name] ), "QUARTER",
+				        "YEAR"
+				    )
+				RETURN
+				    SWITCH (
+				        _CurrentScope,
+				        "DAY", CALCULATE ( SELECTEDMEASURE (), DATEADD ( 'vdates'[full_date], -1, DAY ) ),
+				        "MONTH", CALCULATE ( SELECTEDMEASURE (), DATEADD ( 'vdates'[full_date], -1, MONTH ) ),
+				        "QUARTER", CALCULATE ( SELECTEDMEASURE (), DATEADD ( 'vdates'[full_date], -1, QUARTER ) ),
+				        "YEAR", CALCULATE ( SELECTEDMEASURE (), DATEADD ( 'vdates'[full_date], -1, YEAR ) )
+				    )
+
+		calculationItem 'Delta (PP)' =
+				VAR _CurrentScope =
+				    SWITCH (
+				        TRUE (),
+				        ISINSCOPE ( 'vdates'[full_date] ), "DAY",
+				        ISINSCOPE ( 'vdates'[month_name] ), "MONTH",
+				        ISINSCOPE ( 'vdates'[quarter_name] ), "QUARTER",
+				        "YEAR"
+				    )
+				VAR _Current =
+				    SELECTEDMEASURE ()
+				VAR _Prev =
+				    SWITCH (
+				        _CurrentScope,
+				        "DAY", CALCULATE ( SELECTEDMEASURE (), DATEADD ( 'vdates'[full_date], -1, DAY ) ),
+				        "MONTH", CALCULATE ( SELECTEDMEASURE (), DATEADD ( 'vdates'[full_date], -1, MONTH ) ),
+				        "QUARTER", CALCULATE ( SELECTEDMEASURE (), DATEADD ( 'vdates'[full_date], -1, QUARTER ) ),
+				        "YEAR", CALCULATE ( SELECTEDMEASURE (), DATEADD ( 'vdates'[full_date], -1, YEAR ) )
+				    )
+				RETURN
+				    _Current - _Prev
+
+		calculationItem 'Growth % (PP)' =
+				VAR _CurrentScope =
+				    SWITCH (
+				        TRUE (),
+				        ISINSCOPE ( 'vdates'[full_date] ), "DAY",
+				        ISINSCOPE ( 'vdates'[month_name] ), "MONTH",
+				        ISINSCOPE ( 'vdates'[quarter_name] ), "QUARTER",
+				        "YEAR"
+				    )
+				VAR _Current =
+				    SELECTEDMEASURE ()
+				VAR _Prev =
+				    SWITCH (
+				        _CurrentScope,
+				        "DAY", CALCULATE ( SELECTEDMEASURE (), DATEADD ( 'vdates'[full_date], -1, DAY ) ),
+				        "MONTH", CALCULATE ( SELECTEDMEASURE (), DATEADD ( 'vdates'[full_date], -1, MONTH ) ),
+				        "QUARTER", CALCULATE ( SELECTEDMEASURE (), DATEADD ( 'vdates'[full_date], -1, QUARTER ) ),
+				        "YEAR", CALCULATE ( SELECTEDMEASURE (), DATEADD ( 'vdates'[full_date], -1, YEAR ) )
+				    )
+				RETURN
+				    DIVIDE ( _Current - _Prev, _Prev, BLANK () )
+
+			formatStringDefinition = "0.0%;-0.0%;"
+
+		calculationItem SPLY = CALCULATE ( SELECTEDMEASURE (), SAMEPERIODLASTYEAR ( 'vdates'[full_date] ) )
+
+		calculationItem 'Delta (SPLY)' =
+				VAR _Current =
+				    SELECTEDMEASURE ()
+				VAR _Prev =
+				    CALCULATE ( SELECTEDMEASURE (), SAMEPERIODLASTYEAR ( 'vdates'[full_date] ) )
+				RETURN
+				    _Current - _Prev
+
+		calculationItem 'Growth % (SPLY)' =
+				VAR _Current =
+				    SELECTEDMEASURE ()
+				VAR _Prev =
+				    CALCULATE ( SELECTEDMEASURE (), SAMEPERIODLASTYEAR ( 'vdates'[full_date] ) )
+				RETURN
+				    DIVIDE ( _Current - _Prev, _Prev, BLANK () )
+
+			formatStringDefinition = "0.0%;-0.0%;"
+
+		calculationItem RT =
+				VAR _MaxDate =
+				    MAX ( 'vdates'[full_date] )
+				VAR _RT =
+				    CALCULATE (
+				        SELECTEDMEASURE (),
+				        'vdates'[full_date] <= _MaxDate,
+				        ALLSELECTED ( 'vdates' )
+				    )
+				RETURN
+				    _RT
+
+	column Period
+		dataType: string
+		lineageTag: ac8dafc3-c720-4e8b-9c07-428b7f4f689b
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+	column Ordinal
+		dataType: int64
+		isHidden
+		lineageTag: 98d7895f-ef1d-4d8d-9bf9-d508d0156b35
+		summarizeBy: none
+		sourceColumn: Ordinal
+

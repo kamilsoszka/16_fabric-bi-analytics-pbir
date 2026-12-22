@@ -1,0 +1,224 @@
+table vsales
+	isHidden
+	lineageTag: 4538478d-b1d2-44dc-a37e-566ea3bb377b
+
+	column sales_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d367c9ea-7c1e-41aa-8682-a814fc3ff90e
+		summarizeBy: none
+		sourceColumn: sales_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f1584a2c-a990-4e33-8d39-3ac12c4ffa25
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 925dcd79-48a4-41db-97cf-650445f9ab3e
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 28d215af-6700-4665-80dc-9e823c615f22
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bf631f0c-0700-4806-90b1-7dc1c0d87d1d
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column promo_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0fdd8bc0-a143-4a07-830e-7bcba9d93096
+		summarizeBy: none
+		sourceColumn: promo_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column qty
+		dataType: int64
+		formatString: 0
+		lineageTag: 787d3023-8c9d-4827-b1a2-451346445908
+		summarizeBy: none
+		sourceColumn: qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: double
+		lineageTag: 186062c7-da3f-43a5-885a-cf92ac5d86e7
+		summarizeBy: none
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column tax_rate
+		dataType: double
+		lineageTag: b25e1ff0-22e1-4cc0-85b3-aad9872eeff3
+		summarizeBy: none
+		sourceColumn: tax_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column net_amount
+		dataType: double
+		lineageTag: 54ef26f2-4218-4585-b46e-120ae5c8a641
+		summarizeBy: none
+		sourceColumn: net_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column payment_method
+		dataType: string
+		lineageTag: 41968393-4fdc-4733-8bed-0ed31d0fa58e
+		summarizeBy: none
+		sourceColumn: payment_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel
+		dataType: string
+		lineageTag: 77aa678d-f455-4247-9f29-8e9f5654f0dd
+		summarizeBy: none
+		sourceColumn: channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column gross_value
+		dataType: double
+		lineageTag: d6d22326-e764-4e1b-b964-c115104af8c1
+		summarizeBy: none
+		sourceColumn: gross_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column discount_amount
+		dataType: double
+		lineageTag: fedce47f-4261-4af2-8e9a-a09b7384a9dd
+		summarizeBy: none
+		sourceColumn: discount_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column tax_amount
+		dataType: double
+		lineageTag: c85c40fa-c1ee-45a0-9da8-c319b6619522
+		summarizeBy: none
+		sourceColumn: tax_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ship_cost
+		dataType: double
+		lineageTag: 304f3b76-df54-46cf-9900-fcfc1000a8c9
+		summarizeBy: none
+		sourceColumn: ship_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_return
+		dataType: int64
+		formatString: 0
+		lineageTag: cf2e3301-8d2e-4666-ac28-8fbf30882f31
+		summarizeBy: none
+		sourceColumn: is_return
+
+		annotation SummarizationSetBy = Automatic
+
+	column ship_weight
+		dataType: double
+		lineageTag: a94b6412-28bd-4616-bdc4-938f5a0d90ad
+		summarizeBy: none
+		sourceColumn: ship_weight
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column discount_applied
+		dataType: int64
+		formatString: 0
+		lineageTag: df9176bd-13e9-4e1c-a3c6-3236201ef18d
+		summarizeBy: none
+		sourceColumn: discount_applied
+
+		annotation SummarizationSetBy = Automatic
+
+	column return_reason
+		dataType: string
+		lineageTag: 56cba4c8-9f6f-4b34-83ef-5aeedb4ff434
+		summarizeBy: none
+		sourceColumn: return_reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_days
+		dataType: int64
+		formatString: 0
+		lineageTag: b28c64c7-cda0-41f1-b157-9dd42281d662
+		summarizeBy: none
+		sourceColumn: delivery_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column hour
+		dataType: int64
+		formatString: 0
+		lineageTag: 06498161-756c-4eb9-af8d-b82fab330c46
+		summarizeBy: none
+		sourceColumn: hour
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vsales = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database("DESKTOP-PONL6H6\MSSQLSERVER01", "retailanalytics"),
+				  #"Navigation 1" = Source{[Schema = "dbo", Item = "vsales"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+

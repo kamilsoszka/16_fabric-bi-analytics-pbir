@@ -1,0 +1,200 @@
+table vdates
+	lineageTag: edc50725-48a8-4268-8106-504bed4792d8
+	dataCategory: Time
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9530430c-0474-4ffa-bb0e-0cf88a21f0d5
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_date
+		dataType: dateTime
+		isKey
+		formatString: mm/dd/yyyy
+		lineageTag: f83e0a95-75bc-4e85-84fa-0e01eca0e095
+		summarizeBy: none
+		sourceColumn: full_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 78a9857a-645c-4480-b58b-7091cfa1bfb7
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter_number
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3f6ee3f6-44c2-4a3e-b3e7-c16c3afcf74e
+		summarizeBy: none
+		sourceColumn: quarter_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter_name
+		dataType: string
+		lineageTag: 867a10fa-48e3-4253-bc7d-429feec0e64b
+		summarizeBy: none
+		sourceColumn: quarter_name
+		sortByColumn: quarter_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_number
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5a2d042d-2d3b-4db9-b5bc-4a18f4e563e7
+		summarizeBy: none
+		sourceColumn: month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: a97aab8c-1de9-489f-a64d-d1439e734491
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column weekday_number
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 92e366f4-ca2f-4924-b55f-471ec410d36d
+		summarizeBy: none
+		sourceColumn: weekday_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column weekday_name
+		dataType: string
+		lineageTag: 5ee1aed5-8353-4aa9-acc1-93782b6563b3
+		summarizeBy: none
+		sourceColumn: weekday_name
+		sortByColumn: weekday_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_weekend
+		dataType: int64
+		formatString: 0
+		lineageTag: 33bfbfc5-e9dd-49f2-ae5b-338e8be94f67
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_month
+		dataType: string
+		formatString: yyyy-mm
+		lineageTag: 9a4619b9-4aae-4fe5-9f98-5b6acb0c8bf4
+		summarizeBy: none
+		sourceColumn: year_month
+		sortByColumn: year_month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_month_number
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fec5dd08-f8df-49c0-8248-bec25c970b87
+		summarizeBy: none
+		sourceColumn: year_month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_quarter
+		dataType: string
+		formatString: yyyy-qq
+		lineageTag: 89a144a3-c77e-4b19-8ef8-497b01ac73f0
+		summarizeBy: none
+		sourceColumn: year_quarter
+		sortByColumn: year_quarter_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_quarter_number
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a0f89d85-7ab3-4826-a0c9-7806e4561a7e
+		summarizeBy: none
+		sourceColumn: year_quarter_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_week
+		dataType: string
+		formatString: yyyy-ww
+		lineageTag: f983dff4-f038-4fcd-9ce4-0ba2860cc449
+		summarizeBy: none
+		sourceColumn: year_week
+		sortByColumn: year_week_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_week_number
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 885ab670-e6d8-433c-ba7b-ab129240ff0f
+		summarizeBy: none
+		sourceColumn: year_week_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_holiday
+		dataType: int64
+		formatString: 0
+		lineageTag: c4c9c3d2-978b-4aaf-a511-b96670c4ee4c
+		summarizeBy: none
+		sourceColumn: is_holiday
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Calendar Hierarchy'
+		lineageTag: a0f66874-37ef-478f-9684-d55559ec697c
+
+		level year
+			lineageTag: 1c4734f7-0625-4667-8d40-181ead976118
+			column: year
+
+		level quarter_name
+			lineageTag: 357fc34a-ae10-41eb-adc9-02a1eb144c7f
+			column: quarter_name
+
+		level month_name
+			lineageTag: b08add96-ce1e-4950-9e57-2d422c62c84f
+			column: month_name
+
+		level full_date
+			lineageTag: 88ebb294-d083-4728-873e-bfd830cfd3ac
+			column: full_date
+
+	partition vdates = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database("DESKTOP-PONL6H6\MSSQLSERVER01", "retailanalytics"),
+				  #"Navigation 1" = Source{[Schema = "dbo", Item = "vdates"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+

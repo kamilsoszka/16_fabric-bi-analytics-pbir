@@ -1,0 +1,299 @@
+table 'Time Intelligence'
+	lineageTag: 5db07b17-3a75-43dc-958f-c3e8bde7f723
+
+	calculationGroup
+		precedence: 1
+
+		calculationItem 'Current Value' = SELECTEDMEASURE ()
+
+		calculationItem PTD =
+				VAR _CurrentScope =
+				    SWITCH (
+				        TRUE (),
+				        ISINSCOPE ( 'vdates'[full_date] ), "DAY",
+				        ISINSCOPE ( 'vdates'[month_name] ), "MONTH",
+				        ISINSCOPE ( 'vdates'[quarter_name] ), "QUARTER",
+				        "YEAR"
+				    )
+				VAR _CurrentPTD =
+				    SWITCH (
+				        _CurrentScope,
+				        "DAY", TOTALMTD ( SELECTEDMEASURE (), 'vdates'[full_date] ),
+				        "MONTH", TOTALQTD ( SELECTEDMEASURE (), 'vdates'[full_date] ),
+				        "QUARTER", TOTALYTD ( SELECTEDMEASURE (), 'vdates'[full_date] ),
+				        "YEAR", TOTALYTD ( SELECTEDMEASURE (), 'vdates'[full_date] )
+				    )
+				RETURN
+				    _CurrentPTD
+
+		calculationItem 'PTD (PY)' =
+				VAR _CurrentScope =
+				    SWITCH (
+				        TRUE (),
+				        ISINSCOPE ( 'vdates'[full_date] ), "DAY",
+				        ISINSCOPE ( 'vdates'[month_name] ), "MONTH",
+				        ISINSCOPE ( 'vdates'[quarter_name] ), "QUARTER",
+				        "YEAR"
+				    )
+				VAR _PriorYearPTD =
+				    SWITCH (
+				        _CurrentScope,
+				        "DAY",
+				            CALCULATE (
+				                TOTALMTD ( SELECTEDMEASURE (), 'vdates'[full_date] ),
+				                SAMEPERIODLASTYEAR ( 'vdates'[full_date] )
+				            ),
+				        "MONTH",
+				            CALCULATE (
+				                TOTALQTD ( SELECTEDMEASURE (), 'vdates'[full_date] ),
+				                SAMEPERIODLASTYEAR ( 'vdates'[full_date] )
+				            ),
+				        "QUARTER",
+				            CALCULATE (
+				                TOTALYTD ( SELECTEDMEASURE (), 'vdates'[full_date] ),
+				                SAMEPERIODLASTYEAR ( 'vdates'[full_date] )
+				            ),
+				        "YEAR",
+				            CALCULATE (
+				                TOTALYTD ( SELECTEDMEASURE (), 'vdates'[full_date] ),
+				                SAMEPERIODLASTYEAR ( 'vdates'[full_date] )
+				            )
+				    )
+				RETURN
+				    _PriorYearPTD
+
+		calculationItem 'Delta (PY)' =
+				VAR _CurrentScope =
+				    SWITCH (
+				        TRUE (),
+				        ISINSCOPE ( 'vdates'[full_date] ), "DAY",
+				        ISINSCOPE ( 'vdates'[month_name] ), "MONTH",
+				        ISINSCOPE ( 'vdates'[quarter_name] ), "QUARTER",
+				        "YEAR"
+				    )
+				VAR _CurrentPTD =
+				    SWITCH (
+				        _CurrentScope,
+				        "DAY", TOTALMTD ( SELECTEDMEASURE (), 'vdates'[full_date] ),
+				        "MONTH", TOTALQTD ( SELECTEDMEASURE (), 'vdates'[full_date] ),
+				        "QUARTER", TOTALYTD ( SELECTEDMEASURE (), 'vdates'[full_date] ),
+				        "YEAR", TOTALYTD ( SELECTEDMEASURE (), 'vdates'[full_date] )
+				    )
+				VAR _PriorYearPTD =
+				    SWITCH (
+				        _CurrentScope,
+				        "DAY",
+				            CALCULATE (
+				                TOTALMTD ( SELECTEDMEASURE (), 'vdates'[full_date] ),
+				                SAMEPERIODLASTYEAR ( 'vdates'[full_date] )
+				            ),
+				        "MONTH",
+				            CALCULATE (
+				                TOTALQTD ( SELECTEDMEASURE (), 'vdates'[full_date] ),
+				                SAMEPERIODLASTYEAR ( 'vdates'[full_date] )
+				            ),
+				        "QUARTER",
+				            CALCULATE (
+				                TOTALYTD ( SELECTEDMEASURE (), 'vdates'[full_date] ),
+				                SAMEPERIODLASTYEAR ( 'vdates'[full_date] )
+				            ),
+				        "YEAR",
+				            CALCULATE (
+				                TOTALYTD ( SELECTEDMEASURE (), 'vdates'[full_date] ),
+				                SAMEPERIODLASTYEAR ( 'vdates'[full_date] )
+				            )
+				    )
+				RETURN
+				    IF ( ISBLANK ( _PriorYearPTD ), BLANK (), _CurrentPTD - _PriorYearPTD )
+
+		calculationItem 'Growth % (PY)' =
+				VAR _CurrentScope =
+				    SWITCH (
+				        TRUE (),
+				        ISINSCOPE ( 'vdates'[full_date] ), "DAY",
+				        ISINSCOPE ( 'vdates'[month_name] ), "MONTH",
+				        ISINSCOPE ( 'vdates'[quarter_name] ), "QUARTER",
+				        "YEAR"
+				    )
+				VAR _CurrentPTD =
+				    SWITCH (
+				        _CurrentScope,
+				        "DAY", TOTALMTD ( SELECTEDMEASURE (), 'vdates'[full_date] ),
+				        "MONTH", TOTALQTD ( SELECTEDMEASURE (), 'vdates'[full_date] ),
+				        "QUARTER", TOTALYTD ( SELECTEDMEASURE (), 'vdates'[full_date] ),
+				        "YEAR", TOTALYTD ( SELECTEDMEASURE (), 'vdates'[full_date] )
+				    )
+				VAR _PriorYearPTD =
+				    SWITCH (
+				        _CurrentScope,
+				        "DAY",
+				            CALCULATE (
+				                TOTALMTD ( SELECTEDMEASURE (), 'vdates'[full_date] ),
+				                SAMEPERIODLASTYEAR ( 'vdates'[full_date] )
+				            ),
+				        "MONTH",
+				            CALCULATE (
+				                TOTALQTD ( SELECTEDMEASURE (), 'vdates'[full_date] ),
+				                SAMEPERIODLASTYEAR ( 'vdates'[full_date] )
+				            ),
+				        "QUARTER",
+				            CALCULATE (
+				                TOTALYTD ( SELECTEDMEASURE (), 'vdates'[full_date] ),
+				                SAMEPERIODLASTYEAR ( 'vdates'[full_date] )
+				            ),
+				        "YEAR",
+				            CALCULATE (
+				                TOTALYTD ( SELECTEDMEASURE (), 'vdates'[full_date] ),
+				                SAMEPERIODLASTYEAR ( 'vdates'[full_date] )
+				            )
+				    )
+				RETURN
+				    IF (
+				        ISBLANK ( _PriorYearPTD ),
+				        BLANK (),
+				        DIVIDE ( _CurrentPTD - _PriorYearPTD, _PriorYearPTD )
+				    )
+
+			formatStringDefinition = "0.0%;-0.0%;"
+
+		calculationItem 'Fiscal PTD' =
+				VAR _MaxDate =
+				    MAX ( 'vdates'[full_date] )
+				VAR _Month =
+				    MONTH ( _MaxDate )
+				VAR _Year =
+				    YEAR ( _MaxDate )
+				VAR _FYStartYear =
+				    IF ( _Month >= 3, _Year, _Year - 1 )
+				VAR _FYStartDate =
+				    DATE ( _FYStartYear, 3, 1 )
+				VAR _FiscalPTD =
+				    CALCULATE (
+				        SELECTEDMEASURE (),
+				        'vdates'[full_date] >= _FYStartDate && 'vdates'[full_date] <= _MaxDate,
+				        ALL ( 'vdates' )
+				    )
+				RETURN
+				    _FiscalPTD
+
+		calculationItem 'Fiscal PTD (PY)' =
+				VAR _MaxDate =
+				    MAX ( 'vdates'[full_date] )
+				VAR _Month =
+				    MONTH ( _MaxDate )
+				VAR _Year =
+				    YEAR ( _MaxDate )
+				VAR _FYStartYear =
+				    IF ( _Month >= 3, _Year, _Year - 1 )
+				VAR _FYStartDate =
+				    DATE ( _FYStartYear, 3, 1 )
+				VAR _FiscalPTD =
+				    CALCULATE (
+				        SELECTEDMEASURE (),
+				        'vdates'[full_date] >= _FYStartDate && 'vdates'[full_date] <= _MaxDate,
+				        ALL ( 'vdates' )
+				    )
+				VAR _PriorFYStartDate =
+				    DATE ( _FYStartYear - 1, 3, 1 )
+				VAR _PriorMaxDate =
+				    DATE ( YEAR ( _MaxDate ) - 1, MONTH ( _MaxDate ), DAY ( _MaxDate ) )
+				VAR _FiscalPriorPTD =
+				    CALCULATE (
+				        SELECTEDMEASURE (),
+				        'vdates'[full_date] >= _PriorFYStartDate && 'vdates'[full_date] <= _PriorMaxDate,
+				        ALL ( 'vdates' )
+				    )
+				RETURN
+				    _FiscalPriorPTD
+
+		calculationItem 'Delta (FP)' =
+				VAR _MaxDate =
+				    MAX ( 'vdates'[full_date] )
+				VAR _Month =
+				    MONTH ( _MaxDate )
+				VAR _Year =
+				    YEAR ( _MaxDate )
+				VAR _FYStartYear =
+				    IF ( _Month >= 3, _Year, _Year - 1 )
+				VAR _FYStartDate =
+				    DATE ( _FYStartYear, 3, 1 )
+				VAR _FiscalPTD =
+				    CALCULATE (
+				        SELECTEDMEASURE (),
+				        'vdates'[full_date] >= _FYStartDate && 'vdates'[full_date] <= _MaxDate,
+				        ALL ( 'vdates' )
+				    )
+				VAR _PriorFYStartDate =
+				    DATE ( _FYStartYear - 1, 3, 1 )
+				VAR _PriorMaxDate =
+				    DATE ( YEAR ( _MaxDate ) - 1, MONTH ( _MaxDate ), DAY ( _MaxDate ) )
+				VAR _FiscalPriorPTD =
+				    CALCULATE (
+				        SELECTEDMEASURE (),
+				        'vdates'[full_date] >= _PriorFYStartDate && 'vdates'[full_date] <= _PriorMaxDate,
+				        ALL ( 'vdates' )
+				    )
+				RETURN
+				    IF ( ISBLANK ( _FiscalPriorPTD ), BLANK (), _FiscalPTD - _FiscalPriorPTD )
+
+		calculationItem 'Growth % (FP)' =
+				VAR _MaxDate =
+				    MAX ( 'vdates'[full_date] )
+				VAR _Month =
+				    MONTH ( _MaxDate )
+				VAR _Year =
+				    YEAR ( _MaxDate )
+				VAR _FYStartYear =
+				    IF ( _Month >= 3, _Year, _Year - 1 )
+				VAR _FYStartDate =
+				    DATE ( _FYStartYear, 3, 1 )
+				VAR _FiscalPTD =
+				    CALCULATE (
+				        SELECTEDMEASURE (),
+				        'vdates'[full_date] >= _FYStartDate && 'vdates'[full_date] <= _MaxDate,
+				        ALL ( 'vdates' )
+				    )
+				VAR _PriorFYStartDate =
+				    DATE ( _FYStartYear - 1, 3, 1 )
+				VAR _PriorMaxDate =
+				    DATE ( YEAR ( _MaxDate ) - 1, MONTH ( _MaxDate ), DAY ( _MaxDate ) )
+				VAR _FiscalPriorPTD =
+				    CALCULATE (
+				        SELECTEDMEASURE (),
+				        'vdates'[full_date] >= _PriorFYStartDate && 'vdates'[full_date] <= _PriorMaxDate,
+				        ALL ( 'vdates' )
+				    )
+				RETURN
+				    IF (
+				        ISBLANK ( _FiscalPriorPTD ),
+				        BLANK (),
+				        DIVIDE ( _FiscalPTD - _FiscalPriorPTD, _FiscalPriorPTD )
+				    )
+
+			formatStringDefinition = "0.0%;-0.0%;"
+
+		calculationItem RT =
+				VAR _MaxDate =
+				    MAX ( 'vdates'[full_date] )
+				VAR _RT =
+				    CALCULATE (
+				        SELECTEDMEASURE (),
+				        'vdates'[full_date] <= _MaxDate,
+				        ALLSELECTED ( 'vdates' )
+				    )
+				RETURN
+				    _RT
+
+	column Period
+		dataType: string
+		lineageTag: b0f72236-928f-443b-92ec-95946c9dba8e
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+	column Ordinal
+		dataType: int64
+		isHidden
+		lineageTag: abc1622b-259b-4e34-b1ab-db66e2df9749
+		summarizeBy: none
+		sourceColumn: Ordinal
+
