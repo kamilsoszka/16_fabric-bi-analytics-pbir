@@ -111,15 +111,13 @@ Bars and emerald cumulative curve dynamically switch to **Quantity** (`2.3M → 
 
 ### Governance & XMLA reconciliation
 
-*(Update filenames `12_`/`13_` below if they differ in your `screenshots/` folder.)*
+#### DAX Studio XMLA reconciliation (`1,679,505,130.62` ≈ `1.68bn`)
+
+![DAX Studio verification](screenshots/12_dax_studio.png)
 
 #### Tabular Editor governance (`0 BP issues`)
 
-![Tabular Editor BPA check](screenshots/12_tabular_editor.png)
-
-#### DAX Studio XMLA reconciliation (`1,679,505,130.62` ≈ `1.68bn`)
-
-![DAX Studio verification](screenshots/13_dax_studio.png)
+![Tabular Editor BPA check](screenshots/13_tabular_editor.png)
 
 ## Fabric components
 
