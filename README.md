@@ -236,6 +236,7 @@ Every `push` and `pull_request` to `main` runs `.github/workflows/ci.yml`:
 │   ├── OPERATIONS.md                     # Operational runbook
 │   └── RESTORE.md                        # Restore & post-trial recovery guide
 ├── screenshots/                          # Verified visual evidence
+├── tabular-editor/                       # Tabular Editor 2.29.0 C# scripts (te_01..te_10.csx)
 ├── tests/
 │   └── test_pbir_invariants.py           # Automated PBIR & security invariant checks
 ├── .gitignore
